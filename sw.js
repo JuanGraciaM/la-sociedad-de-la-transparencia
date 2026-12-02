@@ -1,6 +1,6 @@
 'use strict';
-const APP='han-transparencia-app-v25',FONTS='han-transparencia-fonts-v21',root=new URL('./',self.location.href);
-const core=['index.html','manifest.webmanifest','han-icon-192-v25.png','han-icon-v25.svg'].map(p=>new URL(p,root).href);
+const APP='han-transparencia-app-v26',FONTS='han-transparencia-fonts-v21',root=new URL('./',self.location.href);
+const core=['index.html','manifest.webmanifest','han-icon-192-v26.png'].map(p=>new URL(p,root).href);
 const home=core[0],fontCSS="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap",fontMarker=new URL('han-font-cache-ready',root).href;
 let fontTask;
 async function saveFonts(force=false){if(fontTask)return fontTask;fontTask=(async()=>{const c=await caches.open(FONTS);if(!force&&await c.match(fontMarker))return true;try{const r=await fetch(fontCSS,{mode:'cors',cache:'reload'});if(!r.ok)throw Error('CSS');const css=await r.clone().text();const urls=[...new Set([...css.matchAll(/url\(([^)]+)\)/g)].map(m=>m[1].replace(/['"]/g,'')).filter(x=>x.startsWith('https://fonts.gstatic.com/')))];if(!urls.length)throw Error('Sin fuentes');await Promise.all(urls.map(async u=>{if(!force&&await c.match(u,{ignoreVary:true}))return;const f=await fetch(u,{mode:'cors'});if(!f.ok)throw Error(u);await c.put(u,f)}));await c.put(fontCSS,r);await c.put(fontMarker,new Response('ok'));return true}catch{return false}})();try{return await fontTask}finally{fontTask=null}}
