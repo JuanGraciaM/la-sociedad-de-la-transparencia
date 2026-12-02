@@ -1,5 +1,5 @@
 'use strict';
-const APP='han-transparencia-app-v27',FONTS='han-transparencia-fonts-v21',root=new URL('./',self.location.href);
+const APP='han-transparencia-app-v29',FONTS='han-transparencia-fonts-v21',root=new URL('./',self.location.href);
 const core=['index.html','manifest.webmanifest','han-icon-192-v26.png'].map(p=>new URL(p,root).href);
 const home=core[0],fontCSS="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap",fontMarker=new URL('han-font-cache-ready',root).href;
 let fontTask;
